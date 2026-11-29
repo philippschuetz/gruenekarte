@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: "jdbc:h2:mem:db;DB_CLOSE_DELAY=-1"
+    username: db
+    password: db
+gruenekarte:
+  jwt:
+    secret: "f37fcab3114ea2c10d182d2e7f1891fb067b1131221f5a3131d37ffc83db79ae"
+  users:
+    admin:
+      password: "admin"
+debug: true

@@ -1,0 +1,58 @@
+<p-dialog [(visible)]="visible" [modal]="true" [style]="{ width: '25rem' }" header="Marker hinzufügen">
+  <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-1">
+      <label for="name">
+        Name
+      </label>
+      <input
+        [(ngModel)]="formName"
+        [fluid]="true"
+        id="name"
+        pInputText
+      />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="description">
+        Beschreibung
+      </label>
+      <textarea
+        [(ngModel)]="formDescription"
+        id="description"
+        pTextarea
+        rows="3"
+        style="resize: none"></textarea>
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="url">
+        Url
+      </label>
+      <input
+        [(ngModel)]="formUrl"
+        [fluid]="true"
+        id="url"
+        pInputText
+        placeholder="http://..."
+      />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="tags">
+        Kategorien
+      </label>
+      <p-multiselect
+        [(ngModel)]="formTags"
+        [options]="tagService.getTags()"
+        fluid
+        id="tags" name="tags" optionLabel="displayName" optionValue="id"
+        placeholder="Kategorien auswählen"></p-multiselect>
+    </div>
+    <div class="flex justify-end gap-2">
+      <p-button (click)="cancel()" label="Abbrechen" severity="secondary"/>
+      <p-button (click)="submit()" label="Speichern"/>
+    </div>
+  </div>
+</p-dialog>
+<p-toast/>
+
+

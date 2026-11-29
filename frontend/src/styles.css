@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@openng/icons/openng-icons.css";
+@import "@openng/optimus-ui-tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import "leaflet.markercluster/dist/MarkerCluster.Default.css";
+
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+@font-face {
+  font-family: 'PT Sans';
+  src: url('/fonts/pt-sans/ptsans_regular.eot');
+  src: url('/fonts/pt-sans/ptsans_regular.eot?#iefix') format('embedded-opentype'),
+  url('/fonts/pt-sans/ptsans_regular.woff') format('woff'),
+  url('/fonts/pt-sans/ptsans_regular.ttf') format('truetype'),
+  url('/fonts/pt-sans/ptsans_regular.svg') format('svg');
+  font-style: normal;
+  font-weight: normal;
+  text-rendering: optimizeLegibility;
+}
+
+@font-face {
+  font-family: 'PT Sans';
+  src: url('/fonts/pt-sans/ptsans_bold.eot');
+  src: url('/fonts/pt-sans/ptsans_bold.eot?#iefix') format('embedded-opentype'),
+  url('/fonts/pt-sans/ptsans_bold.woff') format('woff'),
+  url('/fonts/pt-sans/ptsans_bold.ttf') format('truetype'),
+  url('/fonts/pt-sans/ptsans_bold.svg') format('svg');
+  font-style: normal;
+  font-weight: bold;
+  text-rendering: optimizeLegibility;
+}
+
+@font-face {
+  font-family: "GrueneType";
+  src: url("/fonts/gruene-type/GrueneTypeNeue.eot");
+  src: url("/fonts/gruene-type/GrueneTypeNeue.eot?#iefix") format("embedded-opentype"),
+  url("/fonts/gruene-type/GrueneTypeNeue.woff2") format("woff2"),
+  url("/fonts/gruene-type/GrueneTypeNeue.woff") format("woff"),
+  url("/fonts/gruene-type/GrueneTypeNeue.ttf") format("truetype"),
+  url("/fonts/gruene-type/GrueneTypeNeue.svg#GrueneTypeNeue-Regular") format("svg");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  text-rendering: optimizeLegibility;
+}
+
+button:not(:disabled),
+.p-button:not(.p-disabled) {
+  cursor: pointer;
+}
+
+html,
+body {
+  font-family: "PT Sans", sans-serif;
+  font-weight: normal;
+  font-size: 1.125rem; /* g-body-m */
+}
+
+h1, h2, h3 {
+  font-family: "GrueneType", "PT Sans", sans-serif;
+}
+
+h1 {
+  font-size: 3.75rem; /* g-xxl */
+}
+
+h2 {
+  font-size: 2.5rem; /* g-xl */
+}
+
+h3 {
+  font-size: 1.875rem; /* g-l */
+}
+
+b, strong {
+  font-weight: bold;
+}
+
+* {
+  font-family: inherit;
+}

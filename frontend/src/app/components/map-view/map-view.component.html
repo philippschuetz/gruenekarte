@@ -1,0 +1,103 @@
+<div class="flex flex-col gap-2 items-center h-full w-screen px-2">
+  <div class="flex flex-row w-full justify-center items-center gap-2">
+    <img alt="image of sunflower" class="h-12" src="/Sonnenblume_RGB_gelb.svg"/>
+    <h2 class="text-primary">Grüne Karte</h2>
+    @if (authService.isLoggedIn()) {
+      <p-button
+        (click)="authService.logout()"
+        [label]="`Logout ${this.authService.getUser()}`"
+        icon="pi pi-sign-out"
+        outlined
+        rounded
+        routerLink="/"
+        severity="primary"
+      />
+    }
+  </div>
+  <div class="md:w-230 gap-2 flex md:flex-row flex-col w-full">
+    <input [(ngModel)]="searchTextFilter"
+           class="md:w-1/2 w-full" pInputText placeholder="Suchtext (z.B. Projekttitel)"
+           type="text"/>
+    <p-multiselect
+      [(ngModel)]="selectedTagsFilter" [options]="tags()"
+      class="md:w-1/2 w-full"
+      optionLabel="displayName"
+      placeholder="Kategorien auswählen"></p-multiselect>
+  </div>
+  <div class="flex md:flex-row flex-col gap-2 md:w-230">
+    <div class="md:h-125 h-80 md:w-1/3 w-full flex flex-col overflow-y-auto order-2 md:order-1">
+      @if (authService.isLoggedIn()) {
+        <p-message icon="pi pi-info-circle" severity="info"
+                   styleClass="m-1">Wähle einen Ort auf der Karte, um Marker hinzuzufügen
+        </p-message>
+      }
+      @if (markersFiltered().length === 0) {
+        <div
+          class="flex flex-col border-2 border-surface border-dotted rounded-border items-center p-2 text-sm text-muted-color">
+          <i class="pi pi-info-circle "></i>
+          <span>Es konnten keine Daten gefunden werden</span>
+        </div>
+      }
+      @for (marker of markersFiltered(); track marker.id) {
+        <div [id]="'markerlist-'+marker.id"
+             class="flex flex-col align-items-strech p-2 gap-0.5 hover:bg-surface-50 focus:bg-surface-50 border-b border-surface"
+             tabindex="-1">
+          <div class="flex flex-row items-center gap-1">
+            <h3 class="text-primary">{{ marker.name }}</h3>
+            <p-button (onClick)="focusLocationOnMap(marker.latitude, marker.longitude)" icon="pi pi-map" rounded
+                      size="small"
+                      text></p-button>
+            @if (authService.isLoggedIn()) {
+              <p-button (onClick)="updateMarker(marker)" icon="pi pi-pencil" rounded size="small"
+                        text></p-button>
+              <p-button (onClick)="deleteMarker(marker)" icon="pi pi-trash" rounded
+                        severity="danger" size="small"
+                        text></p-button>
+            }
+          </div>
+          <div class="flex flex-row gap-1 flex-wrap">
+            @for (tag of marker.tags; track $index) {
+              <p-button
+                (onClick)="addTagToFilter(tag)"
+                [label]="tag.displayName"
+                rounded
+                severity="primary"
+                size="small"
+                styleClass="!text-xs !py-1 !px-2"
+                variant="outlined"
+              >
+                <ng-template #icon>
+                  <svg [lucideIcon]="tag.icon" size="16"></svg>
+                </ng-template>
+              </p-button>
+            }
+          </div>
+          <span class="text-xs leading-snug text-surface-500">{{ marker.description }}</span>
+          @if (marker.url) {
+            <div class="flex flex-row items-center gap-1.5 text-sm text-primary-600">
+              <i class="pi pi-globe"></i>
+              <a
+                [href]="marker.url"
+                class="hover:underline"
+                rel="noopener noreferrer"
+                target="_blank">
+                {{ marker.url }}
+              </a>
+            </div>
+          }
+        </div>
+      }
+    </div>
+    <div #mapContainer class="md:w-2/3 w-screen md:h-125 h-60 order-1 md:order-2">
+    </div>
+  </div>
+</div>
+@if (addMarkerDialogVisible()) {
+  <app-add-marker-dialog (newMarkerEvent)="initMarkers()" [(visible)]="addMarkerDialogVisible"
+                         [latitude]="clickedLatitude()" [longitude]="clickedLongitude()"/>
+}
+@if (updateMarkerDialogVisible()) {
+  <app-update-marker-dialog (updateMarkerEvent)="initMarkers()" [(visible)]="updateMarkerDialogVisible"
+                            [marker]="selectedMarker()"/>
+}
+<p-toast/>

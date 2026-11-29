@@ -1,0 +1,45 @@
+<div class="p-2 flex flex-col items-center justify-center">
+  <p-card class="p-2 min-w-md" header="Login" subheader="Enter your credentials to continue">
+    <form (submit)="submit($event)" class="flex flex-col gap-2">
+      <div class="flex flex-col gap-1">
+        <label for="username">
+          Username
+        </label>
+        <input
+          [(ngModel)]="username"
+          [fluid]="true"
+          [invalid]="!username"
+          id="username"
+          name="username"
+          pInputText
+        />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label for="password">
+          Password
+        </label>
+        <p-password
+          [(ngModel)]="password"
+          [feedback]="false"
+          [fluid]="true"
+          [invalid]="!password"
+          [toggleMask]="true"
+          id="password"
+          name="password"
+        />
+      </div>
+
+      <p-button
+        [disabled]="usernameEmpty() || passwordEmpty()"
+        [fluid]="true"
+        [loading]="loading()"
+        label="Login"
+        type="submit"
+      />
+    </form>
+  </p-card>
+  <p-toast/>
+</div>
+
+
