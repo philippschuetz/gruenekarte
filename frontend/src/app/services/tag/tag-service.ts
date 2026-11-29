@@ -19,18 +19,18 @@ export class TagService {
       {id: 1, displayName: "Geplant", icon: LucideClipboardClock},
       {id: 2, displayName: "Gesundheit", icon: LucideStethoscope},
       {id: 3, displayName: "Soziales", icon: LucideHouseHeart},
-      {id: 5, displayName: "Borsigwalde", icon: LucideMapPin},
+      {id: 4, displayName: "Borsigwalde", icon: LucideMapPin},
       {id: 5, displayName: "Frohnau", icon: LucideMapPin},
-      {id: 5, displayName: "Heiligensee", icon: LucideMapPin},
-      {id: 5, displayName: "Hermsdorf", icon: LucideMapPin},
-      {id: 5, displayName: "Konradshöhe", icon: LucideMapPin},
-      {id: 5, displayName: "Lübars", icon: LucideMapPin},
-      {id: 5, displayName: "Märkisches Viertel", icon: LucideMapPin},
-      {id: 5, displayName: "Reinickendorf", icon: LucideMapPin},
-      {id: 5, displayName: "Tegel", icon: LucideMapPin},
-      {id: 5, displayName: "Reinickendorf", icon: LucideMapPin},
-      {id: 5, displayName: "Waidmannslust", icon: LucideMapPin},
-      {id: 5, displayName: "Wittenau", icon: LucideMapPin}
+      {id: 6, displayName: "Heiligensee", icon: LucideMapPin},
+      {id: 7, displayName: "Hermsdorf", icon: LucideMapPin},
+      {id: 8, displayName: "Konradshöhe", icon: LucideMapPin},
+      {id: 9, displayName: "Lübars", icon: LucideMapPin},
+      {id: 10, displayName: "Märkisches Viertel", icon: LucideMapPin},
+      {id: 11, displayName: "Reinickendorf", icon: LucideMapPin},
+      {id: 12, displayName: "Tegel", icon: LucideMapPin},
+      {id: 13, displayName: "Reinickendorf", icon: LucideMapPin},
+      {id: 14, displayName: "Waidmannslust", icon: LucideMapPin},
+      {id: 15, displayName: "Wittenau", icon: LucideMapPin}
     ]
   }
 }

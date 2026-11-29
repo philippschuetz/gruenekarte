@@ -2,7 +2,7 @@
   <div class="flex flex-col gap-2">
     <div class="flex flex-col gap-1">
       <label for="name">
-        Name
+        Name<span aria-hidden="true" class="text-red-600">*</span>
       </label>
       <input
         [(ngModel)]="formName"
@@ -14,7 +14,7 @@
 
     <div class="flex flex-col gap-1">
       <label for="description">
-        Beschreibung
+        Beschreibung<span aria-hidden="true" class="text-red-600">*</span>
       </label>
       <textarea
         [(ngModel)]="formDescription"
@@ -47,6 +47,9 @@
         id="tags" name="tags" optionLabel="displayName" optionValue="id"
         placeholder="Kategorien auswählen"></p-multiselect>
     </div>
+    <p class="text-sm">
+      <span aria-hidden="true" class="text-red-600">*</span> Feld ist erforderlich
+    </p>
     <div class="flex justify-end gap-2">
       <p-button (click)="cancel()" label="Abbrechen" severity="secondary"/>
       <p-button (click)="submit()" label="Speichern"/>
