@@ -1,9 +1,9 @@
 <div class="p-2 flex flex-col items-center justify-center">
-  <p-card class="p-2 min-w-md" header="Login" subheader="Enter your credentials to continue">
+  <p-card class="p-2 md:min-w-md" header="Anmeldung" subheader="Anmeldedaten eingeben, um fortzufahren">
     <form (submit)="submit($event)" class="flex flex-col gap-2">
       <div class="flex flex-col gap-1">
         <label for="username">
-          Username
+          Nutzername
         </label>
         <input
           [(ngModel)]="username"
@@ -17,7 +17,7 @@
 
       <div class="flex flex-col gap-1">
         <label for="password">
-          Password
+          Passwort
         </label>
         <p-password
           [(ngModel)]="password"
@@ -34,7 +34,7 @@
         [disabled]="usernameEmpty() || passwordEmpty()"
         [fluid]="true"
         [loading]="loading()"
-        label="Login"
+        label="Anmelden"
         type="submit"
       />
     </form>
