@@ -53,23 +53,10 @@ html,
 body {
   font-family: "PT Sans", sans-serif;
   font-weight: normal;
-  /*font-size: 1.125rem; !* g-body-m *!*/
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   font-family: "GrueneType", "PT Sans", sans-serif;
-}
-
-h1 {
-  font-size: 3.75rem; /* g-xxl */
-}
-
-h2 {
-  font-size: 2.5rem; /* g-xl */
-}
-
-h3 {
-  font-size: 1.875rem; /* g-l */
 }
 
 b, strong {

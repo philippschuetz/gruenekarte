@@ -1,7 +1,7 @@
 <div class="md:h-125 h-80 w-full flex flex-col">
   <p-divider/>
   <div class="flex flex-row items-center gap-2">
-    <h2 class="text-primary">ShareLinks</h2>
+    <h2 class="text-primary text-2xl md:text-3xl">ShareLinks</h2>
 
     <p-button (onClick)="addShareLink()" icon="pi pi-plus" label="Erstellen" rounded size="small"
               variant="outlined"></p-button>
@@ -16,14 +16,14 @@
            class="flex flex-col align-items-strech p-2 gap-0.5 hover:bg-surface-50 focus:bg-surface-50 border-b border-surface"
            tabindex="-1">
         <div class="flex flex-row items-center gap-1">
-          <h3 class="text-primary">{{ link.name }}</h3>
+          <h3 class="text-primary text-xl md:text-2xl">{{ link.name }}</h3>
           <p-button (onClick)="copyShareLink(link)" icon="pi pi-share-alt" rounded
-                    text></p-button>
+                    size="small" text></p-button>
           <p-button (onClick)="updateShareLink(link)" icon="pi pi-pencil" rounded
-                    text></p-button>
+                    size="small" text></p-button>
           <p-button (onClick)="deleteShareLink(link)" icon="pi pi-trash" rounded
                     severity="danger"
-                    text></p-button>
+                    size="small" text></p-button>
         </div>
         <div class="flex flex-row gap-1 flex-wrap">
           @for (tagId of link.tagIds; track $index) {
@@ -41,14 +41,16 @@
             </p-button>
           }
         </div>
-        <div class="text-base text-primary pt-2 flex flex-row gap-1 items-center">
+        <div class="text-base text-primary pt-1 flex flex-row gap-2 items-center">
           <i class="pi pi-map"></i>
-          <span>Längengrad: {{ link.latitude }}</span>
-          <span>Breitengrad: {{ link.longitude }}</span>
-          <span>Zoom: {{ link.zoom }}</span>
+          <div class="flex flex-col">
+            <span>Längengrad: {{ link.latitude }}</span>
+            <span>Breitengrad: {{ link.longitude }}</span>
+            <span>Zoom: {{ link.zoom }}</span>
+          </div>
         </div>
         @if (link.countClicks) {
-          <div class="text-base text-primary pt-2 flex flex-row gap-1 items-center">
+          <div class="text-base text-primary pt-1 flex flex-row gap-2 items-center">
             <i class="pi pi-eye"></i>
             <span>Aufrufe: {{ link.clicksCount }}</span>
           </div>

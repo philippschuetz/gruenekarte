@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-2 items-center h-full w-screen px-2">
   <div class="flex flex-row w-full justify-center items-center gap-2">
-    <img alt="image of sunflower" class="h-12" src="/Sonnenblume_RGB_gelb.svg"/>
-    <h2 class="text-primary">Grüne Karte</h2>
+    <img alt="image of sunflower" class="h-10 md:h-12" src="/Sonnenblume_RGB_gelb.svg"/>
+    <h1 class="text-primary text-3xl md:text-4xl">Grüne Karte</h1>
     @if (authService.isLoggedIn()) {
       <p-button
         (click)="authService.logout()"
@@ -42,7 +42,7 @@
              class="flex flex-col align-items-strech p-2 gap-0.5 hover:bg-surface-50 focus:bg-surface-50 border-b border-surface"
              tabindex="-1">
           <div class="flex flex-row items-center gap-1">
-            <h3 class="text-primary">{{ marker.name }}</h3>
+            <h3 class="text-primary text-xl md:text-2xl">{{ marker.name }}</h3>
             <p-button (onClick)="focusLocationOnMap(marker.latitude, marker.longitude)" icon="pi pi-map" rounded
                       size="small"
                       text></p-button>
