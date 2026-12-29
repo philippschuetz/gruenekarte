@@ -53,7 +53,8 @@ export class AddShareLinkDialogComponent {
       next: (data) => {
         this.messageService.add({
           severity: "success",
-          summary: `ShareLink ${data.name} erstellt`
+          summary: "Anlegen",
+          detail: `ShareLink ${data.name} erstellt`
         });
         this.newShareLinkEvent.emit(true)
         this.visible.set(false);

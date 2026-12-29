@@ -28,7 +28,6 @@
     "leaflet.markercluster": "^2.0.0",
     "qrcode": "^1.5.4",
     "rxjs": "~7.8.0",
-    "theme-change": "^3.0.4",
     "tslib": "^2.3.0"
   },
   "devDependencies": {

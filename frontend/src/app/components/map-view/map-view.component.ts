@@ -120,7 +120,8 @@ export class MapViewComponent implements OnInit {
       next: () => {
         this.messageService.add({
           severity: "success",
-          summary: `Marker ${marker.name} gelöscht`
+          summary: "Löschen,",
+          detail: `Marker ${marker.name} gelöscht`
         });
         this.initMarkers()
       },

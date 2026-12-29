@@ -69,7 +69,8 @@ export class UpdateShareLinkDialogComponent {
       next: (data) => {
         this.messageService.add({
           severity: "success",
-          summary: `ShareLink ${data.name} geändert`
+          summary: "Speichern",
+          detail: `ShareLink ${data.name} geändert`
         });
         this.updateShareLinkEvent.emit(true)
         this.visible.set(false);

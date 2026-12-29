@@ -66,7 +66,8 @@ export class AddMarkerDialogComponent {
       next: (data) => {
         this.messageService.add({
           severity: "success",
-          summary: `Marker ${data.name} hinzugefügt`
+          summary: "Anlegen",
+          detail: `Marker ${data.name} hinzugefügt`
         });
         this.newMarkerEvent.emit(true)
         this.visible.set(false);

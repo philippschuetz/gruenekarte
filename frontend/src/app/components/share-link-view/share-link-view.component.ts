@@ -63,9 +63,13 @@ export class ShareLinkViewComponent implements OnInit {
 
     try {
       await navigator.clipboard.writeText(url.toString());
-      this.messageService.add({severity: 'success', summary: 'Link copied'});
+      this.messageService.add({severity: "success", summary: "Kopiert", detail: "In die Zwischenablage kopiert"});
     } catch {
-      this.messageService.add({severity: 'error', summary: 'Could not copy link'});
+      this.messageService.add({
+        severity: "error",
+        summary: "Kopieren fehlgeschlagen",
+        detail: "Link konnte nicht kopiert werden"
+      });
     }
   }
 
@@ -84,7 +88,8 @@ export class ShareLinkViewComponent implements OnInit {
       next: () => {
         this.messageService.add({
           severity: "success",
-          summary: `ShareLink ${shareLink.name} gelöscht`
+          summary: "Löschen",
+          detail: `ShareLink ${shareLink.name} gelöscht`
         });
         this.loadShareLinks()
       },

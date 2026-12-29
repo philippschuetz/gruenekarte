@@ -62,7 +62,8 @@ export class UpdateMarkerDialogComponent {
       next: (data) => {
         this.messageService.add({
           severity: "success",
-          summary: `Marker ${data.name} geändert`
+          summary: "Speichern",
+          detail: `Marker ${data.name} geändert`
         });
         this.updateMarkerEvent.emit(true)
         this.visible.set(false);
