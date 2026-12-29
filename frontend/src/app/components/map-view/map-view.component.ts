@@ -187,11 +187,18 @@ export class MapViewComponent implements OnInit {
   }
 
   scrollMarkerList(e: L.LeafletPointerEvent, marker: MarkerEntity) {
-    const element = document.getElementById(`markerlist-${marker.id}`)!
-    element.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
+    const element = document.getElementById(`markerlist-${marker.id}`)!;
+    const list = element.parentElement!;
+
+    list.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+
+    const top =
+      element.getBoundingClientRect().top -
+      list.getBoundingClientRect().top -
+      list.clientTop +
+      list.scrollTop;
+
+    list.scrollTo({top, behavior: 'smooth'});
     element.focus({preventScroll: true});
   }
 
