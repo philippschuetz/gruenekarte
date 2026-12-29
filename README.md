@@ -2,6 +2,22 @@
 
 Karte mit Grünen Erfolgen, Vorhaben und bestehenden Angeboten.
 
+## Embed
+
+This application can also be inserted into existing websites as an embed
+if the host is allowed on the server hosting this application.
+
+```html
+
+<iframe
+        height="800"
+        id="gruenekarte"
+        src="<deployment-url>/embed?"
+        title="Grüne Karte"
+        width="1100">
+</iframe>
+```
+
 ## Installation
 
 Download and install JDK v21<br>

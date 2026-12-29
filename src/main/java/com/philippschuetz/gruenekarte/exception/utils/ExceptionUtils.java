@@ -23,6 +23,10 @@ public final class ExceptionUtils {
         return new ObjectNotFoundException(String.format(NOT_FOUND_TEMPLATE, entityName, id));
     }
 
+    public static ObjectNotFoundException entityNotFound(String entityName, String id) {
+        return new ObjectNotFoundException(String.format(NOT_FOUND_TEMPLATE, entityName, id));
+    }
+
     public static ObjectNotFoundException routeNotFound() {
         return new ObjectNotFoundException("Route wasn't found");
     }

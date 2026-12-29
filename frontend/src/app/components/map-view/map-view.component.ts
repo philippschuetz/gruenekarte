@@ -11,7 +11,6 @@ import {
   WritableSignal
 } from "@angular/core";
 import {TableModule} from "@openng/optimus-ui/table";
-import {MarkerEntity} from "../../entities/marker/marker.entity";
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import * as L from "leaflet";
 import {Icon, LeafletMap, Marker, TileLayer} from "leaflet";
@@ -32,10 +31,12 @@ import {AddMarkerDialogComponent} from '../add-marker-dialog/add-marker-dialog.c
 import {Message} from '@openng/optimus-ui/message';
 import {UpdateMarkerDialogComponent} from '../update-marker-dialog/update-marker-dialog.component';
 import {Toast} from '@openng/optimus-ui/toast';
+import {ShareLinkViewComponent} from '../share-link-view/share-link-view.component';
+import {ShareLinkService} from '../../services/share-link/share-link.service';
 
 @Component({
   selector: "app-map-view",
-  imports: [TableModule, FormsModule, Button, LucideDynamicIcon, InputText, MultiSelect, AddMarkerDialogComponent, Message, RouterLink, UpdateMarkerDialogComponent, Toast],
+  imports: [TableModule, FormsModule, Button, LucideDynamicIcon, InputText, MultiSelect, AddMarkerDialogComponent, Message, RouterLink, UpdateMarkerDialogComponent, Toast, ShareLinkViewComponent],
   templateUrl: "./map-view.component.html",
   providers: [MessageService],
   standalone: true
@@ -78,10 +79,14 @@ export class MapViewComponent implements OnInit {
   private readonly messageService = inject(MessageService);
   private tagService = inject(TagService);
   private markerService: MarkerService = inject(MarkerService);
+  private shareLinkService: ShareLinkService = inject(ShareLinkService);
   private route = inject(ActivatedRoute);
   private markerMap!: L.Map;
   @ViewChild("mapContainer") private mapContainer: ElementRef<HTMLElement> | undefined;
   private markerLayer = new MarkerClusterGroup();
+  private readonly initialLatitude = signal(52.60440283711157);
+  private readonly initialLongitude = signal(13.308563232421877);
+  private readonly initialZoom = signal(12);
   private readonly sunflowerIcon = new Icon({
     iconUrl: 'sunflower-pin.svg',
     // iconSize: [32, 40],
@@ -103,17 +108,6 @@ export class MapViewComponent implements OnInit {
         ? current.filter(t => t.id !== tag.id)
         : [...current, tag]
     );
-  }
-
-  attachTags(markers: MarkerEntity[], tags: TagEntity[]): MarkerTagsEntity[] {
-    const tagsById = new Map<number, TagEntity>(tags.map((b) => [b.id, b]));
-
-    return markers.map((marker) => ({
-      ...marker,
-      tags: marker.tagIds
-        .map((id) => tagsById.get(id))
-        .filter((tag): tag is TagEntity => tag !== undefined),
-    }));
   }
 
   updateMarker(marker: MarkerTagsEntity) {
@@ -144,7 +138,7 @@ export class MapViewComponent implements OnInit {
     this.markerService.getMarkers().subscribe({
       next: (data) => {
         this.tags.set(this.tagService.getTags())
-        const withTags = this.attachTags(data, this.tags())
+        const withTags = this.tagService.attachTags(data, this.tags())
         this.markers.set(withTags)
       },
       error: (err: HttpErrorResponse) => {
@@ -155,6 +149,30 @@ export class MapViewComponent implements OnInit {
         });
       },
     })
+  }
+
+  evalShareToken() {
+    this.route.queryParams.subscribe(params => {
+      const shareToken = params['share'];
+      console.log(shareToken);
+      if (shareToken === undefined)
+        return;
+      this.shareLinkService.getShareLinkByShareToken(shareToken).subscribe({
+        next: (data) => {
+          console.log("evaluated share token", data);
+          this.initialLatitude.set(data.latitude);
+          this.initialLongitude.set(data.longitude);
+          this.initialZoom.set(data.zoom);
+          this.markerMap.setView([data.latitude, data.longitude], data.zoom)
+          const withTags = this.tagService.attachTags(data, this.tags())
+          withTags.tags.forEach((tag) => this.addTagToFilter(tag))
+
+        },
+        error: (err: HttpErrorResponse) => {
+          console.log("failed while evaluating share token", err);
+        },
+      })
+    });
   }
 
   ngOnInit(): void {
@@ -179,8 +197,9 @@ export class MapViewComponent implements OnInit {
   }
 
   ngAfterViewInit() {
+    this.evalShareToken();
     this.initMap();
-    this.placeMarkers()
+    this.placeMarkers();
   }
 
   ngOnDestroy() {
@@ -215,6 +234,6 @@ export class MapViewComponent implements OnInit {
       this.addMarker(event);
     });
 
-    this.markerMap.setView([52.60440283711157, 13.308563232421877], 12);
+    this.markerMap.setView([this.initialLatitude(), this.initialLongitude()], this.initialZoom());
   }
 }

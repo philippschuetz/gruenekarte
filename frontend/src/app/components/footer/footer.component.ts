@@ -1,12 +1,9 @@
 import {Component} from '@angular/core';
 import {buildInfo} from "../../build-info";
-import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-footer',
-  imports: [
-    RouterLink
-  ],
+  imports: [],
   templateUrl: './footer.component.html',
 })
 export class FooterComponent {

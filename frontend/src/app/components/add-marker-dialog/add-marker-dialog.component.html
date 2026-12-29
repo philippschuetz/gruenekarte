@@ -76,8 +76,8 @@
       <p-multiselect
         [(ngModel)]="formTags"
         [options]="tagService.getTags()"
-        fluid
-        id="tags" name="tags" optionLabel="displayName" optionValue="id"
+        appendTo="body"
+        fluid id="tags" name="tags" optionLabel="displayName" optionValue="id"
         placeholder="Kategorien auswählen"></p-multiselect>
     </div>
     <p class="text-sm">

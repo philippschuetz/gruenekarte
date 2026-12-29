@@ -18,11 +18,10 @@
     <input [(ngModel)]="searchTextFilter"
            class="md:w-1/2 w-full" pInputText placeholder="Suchtext (z.B. Projekttitel)"
            type="text"/>
-    <p-multiselect
-      [(ngModel)]="selectedTagsFilter" [options]="tags()"
-      class="md:w-1/2 w-full"
-      optionLabel="displayName"
-      placeholder="Kategorien auswählen"></p-multiselect>
+    <p-multiselect [(ngModel)]="selectedTagsFilter" [options]="tags()"
+                   class="md:w-1/2 w-full"
+                   optionLabel="displayName"
+                   placeholder="Kategorien auswählen"></p-multiselect>
   </div>
   <div class="flex md:flex-row flex-col gap-2 md:w-230">
     <div class="md:h-125 h-80 md:w-1/3 w-full flex flex-col overflow-y-auto order-2 md:order-1">
@@ -63,7 +62,7 @@
                 rounded
                 severity="primary"
                 size="small"
-                styleClass="!text-xs !py-1 !px-2"
+                styleClass="!text-sm !py-1 !px-2"
                 variant="outlined"
               >
                 <ng-template #icon>
@@ -72,7 +71,7 @@
               </p-button>
             }
           </div>
-          <span class="text-xs leading-snug text-surface-500">{{ marker.description }}</span>
+          <span class="text-sm text-surface-500">{{ marker.description }}</span>
           @if (marker.url) {
             <div class="flex flex-row items-center gap-1.5 text-sm text-primary-600">
               <i class="pi pi-globe"></i>
@@ -90,7 +89,11 @@
     </div>
     <div #mapContainer class="md:w-2/3 w-screen md:h-125 h-60 order-1 md:order-2">
     </div>
+
   </div>
+  @if (authService.isLoggedIn()) {
+    <app-share-link-view [markers]="markers()" class="md:w-230"/>
+  }
 </div>
 @if (addMarkerDialogVisible()) {
   <app-add-marker-dialog (newMarkerEvent)="initMarkers()" [(visible)]="addMarkerDialogVisible"

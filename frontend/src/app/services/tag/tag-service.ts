@@ -28,9 +28,26 @@ export class TagService {
       {id: 10, displayName: "Märkisches Viertel", icon: LucideMapPin},
       {id: 11, displayName: "Reinickendorf", icon: LucideMapPin},
       {id: 12, displayName: "Tegel", icon: LucideMapPin},
-      {id: 13, displayName: "Reinickendorf", icon: LucideMapPin},
-      {id: 14, displayName: "Waidmannslust", icon: LucideMapPin},
-      {id: 15, displayName: "Wittenau", icon: LucideMapPin}
+      {id: 13, displayName: "Waidmannslust", icon: LucideMapPin},
+      {id: 14, displayName: "Wittenau", icon: LucideMapPin}
     ]
+  }
+
+  public attachTags<T extends { tagIds: number[] }>(items: T[], tags: TagEntity[]): (T & { tags: TagEntity[] })[];
+  public attachTags<T extends { tagIds: number[] }>(item: T, tags: TagEntity[]): T & { tags: TagEntity[] };
+  public attachTags<T extends { tagIds: number[] }>(
+    input: T | T[],
+    tags: TagEntity[],
+  ): (T & { tags: TagEntity[] }) | (T & { tags: TagEntity[] })[] {
+    const tagsById = new Map<number, TagEntity>(tags.map((tag) => [tag.id, tag]));
+
+    const attach = (item: T): T & { tags: TagEntity[] } => ({
+      ...item,
+      tags: item.tagIds
+        .map((id) => tagsById.get(id))
+        .filter((tag): tag is TagEntity => tag !== undefined),
+    });
+
+    return Array.isArray(input) ? input.map(attach) : attach(input);
   }
 }

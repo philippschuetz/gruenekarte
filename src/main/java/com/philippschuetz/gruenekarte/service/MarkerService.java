@@ -29,8 +29,7 @@ public class MarkerService {
     public MarkerDTO createMarker(MarkerCreateDTO markerCreateDTO) {
         var marker = modelMapper.map(markerCreateDTO, Marker.class);
         marker.setTagIds(markerCreateDTO.getTagIds().stream().sorted().toList());
-        markerRepository.save(marker);
-        return modelMapper.map(marker, MarkerDTO.class);
+        return modelMapper.map(markerRepository.save(marker), MarkerDTO.class);
     }
 
     @PreAuthorize("@access.canAccessFeature(authentication)")
