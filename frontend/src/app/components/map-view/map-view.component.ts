@@ -22,7 +22,6 @@ import {MultiSelect} from '@openng/optimus-ui/multiselect';
 import {MarkerService} from '../../services/marker/marker-service';
 import {MarkerClusterGroup} from 'leaflet.markercluster';
 import {TagService} from '../../services/tag/tag-service';
-import {MarkerTagsEntity} from '../../entities/marker/marker-tags.entity';
 import {TagEntity} from '../../entities/tag/tag.entity';
 import {HttpErrorResponse} from '@angular/common/http';
 import {MessageService} from '@openng/optimus-ui/api';
@@ -33,6 +32,7 @@ import {UpdateMarkerDialogComponent} from '../update-marker-dialog/update-marker
 import {Toast} from '@openng/optimus-ui/toast';
 import {ShareLinkViewComponent} from '../share-link-view/share-link-view.component';
 import {ShareLinkService} from '../../services/share-link/share-link.service';
+import {MarkerEntity} from '../../entities/marker/marker.entity';
 
 @Component({
   selector: "app-map-view",
@@ -42,7 +42,7 @@ import {ShareLinkService} from '../../services/share-link/share-link.service';
   standalone: true
 })
 export class MapViewComponent implements OnInit {
-  protected markers = signal<MarkerTagsEntity[]>([]);
+  protected markers = signal<MarkerEntity[]>([]);
   protected selectedTagsFilter: WritableSignal<TagEntity[]> = signal([]);
   protected clickedLatitude = signal(0);
   protected clickedLongitude = signal(0);
@@ -58,26 +58,26 @@ export class MapViewComponent implements OnInit {
           field?.toLowerCase().includes(query),
         );
 
-      const matchesTags = this.selectedTagsFilter().every(tag => marker.tags.includes(tag));
+      const matchesTags = this.selectedTagsFilter().every((tag) => marker.tagIds.includes(tag.id));
 
       return matchesText && matchesTags;
     });
   });
   protected addMarkerDialogVisible = signal(false);
   protected updateMarkerDialogVisible = signal(false);
-  protected selectedMarker: WritableSignal<MarkerTagsEntity> = signal({
+  protected selectedMarker: WritableSignal<MarkerEntity> = signal({
     id: -1,
     name: "",
     description: "",
     url: "",
     latitude: 0.0,
     longitude: 0.0,
-    tags: []
+    tagIds: []
   })
   protected readonly loading = signal(false);
   protected authService = inject(AuthService);
+  protected tagService = inject(TagService);
   private readonly messageService = inject(MessageService);
-  private tagService = inject(TagService);
   private markerService: MarkerService = inject(MarkerService);
   private shareLinkService: ShareLinkService = inject(ShareLinkService);
   private route = inject(ActivatedRoute);
@@ -110,12 +110,12 @@ export class MapViewComponent implements OnInit {
     );
   }
 
-  updateMarker(marker: MarkerTagsEntity) {
+  updateMarker(marker: MarkerEntity) {
     this.selectedMarker.set(marker)
     this.updateMarkerDialogVisible.set(true);
   }
 
-  deleteMarker(marker: MarkerTagsEntity) {
+  deleteMarker(marker: MarkerEntity) {
     this.markerService.deleteMarker(marker.id).subscribe({
       next: () => {
         this.messageService.add({
@@ -137,9 +137,7 @@ export class MapViewComponent implements OnInit {
   initMarkers(): void {
     this.markerService.getMarkers().subscribe({
       next: (data) => {
-        this.tags.set(this.tagService.getTags())
-        const withTags = this.tagService.attachTags(data, this.tags())
-        this.markers.set(withTags)
+        this.markers.set(data)
       },
       error: (err: HttpErrorResponse) => {
         this.messageService.add({
@@ -164,8 +162,7 @@ export class MapViewComponent implements OnInit {
           this.initialLongitude.set(data.longitude);
           this.initialZoom.set(data.zoom);
           this.markerMap.setView([data.latitude, data.longitude], data.zoom)
-          const withTags = this.tagService.attachTags(data, this.tags())
-          withTags.tags.forEach((tag) => this.addTagToFilter(tag))
+          data.tagIds.forEach((tagId) => this.addTagToFilter(this.tagService.getTagMapping(tagId)));
 
         },
         error: (err: HttpErrorResponse) => {
@@ -176,6 +173,7 @@ export class MapViewComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.tags.set(this.tagService.getTags())
     this.initMarkers()
   }
 
@@ -187,7 +185,7 @@ export class MapViewComponent implements OnInit {
     }
   }
 
-  scrollMarkerList(e: L.LeafletPointerEvent, marker: MarkerTagsEntity) {
+  scrollMarkerList(e: L.LeafletPointerEvent, marker: MarkerEntity) {
     const element = document.getElementById(`markerlist-${marker.id}`)!
     element.scrollIntoView({
       behavior: 'smooth',

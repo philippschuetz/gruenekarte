@@ -55,10 +55,10 @@
             }
           </div>
           <div class="flex flex-row gap-1 flex-wrap">
-            @for (tag of marker.tags; track $index) {
+            @for (tagId of marker.tagIds; track $index) {
               <p-button
-                (onClick)="addTagToFilter(tag)"
-                [label]="tag.displayName"
+                (onClick)="addTagToFilter(tagService.getTagMapping(tagId))"
+                [label]="tagService.getTagMapping(tagId).displayName"
                 rounded
                 severity="primary"
                 size="small"
@@ -66,7 +66,7 @@
                 variant="outlined"
               >
                 <ng-template #icon>
-                  <svg [lucideIcon]="tag.icon" size="16"></svg>
+                  <svg [lucideIcon]="tagService.getTagMapping(tagId).icon" size="16"></svg>
                 </ng-template>
               </p-button>
             }

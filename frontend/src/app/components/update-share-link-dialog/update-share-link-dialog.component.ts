@@ -10,9 +10,9 @@ import {TagService} from '../../services/tag/tag-service';
 import {HttpErrorResponse} from '@angular/common/http';
 import {ShareLinkService} from '../../services/share-link/share-link.service';
 import {ShareLinkUpdateEntity} from '../../entities/share-link/share-link-update.entity';
-import {ShareLinkTagsEntity} from '../../entities/share-link/share-link-tags.entity';
 import {InputNumber} from '@openng/optimus-ui/inputnumber';
 import {ToggleSwitch} from '@openng/optimus-ui/toggleswitch';
+import {ShareLinkEntity} from '../../entities/share-link/share-link.entity';
 
 @Component({
   selector: "app-update-share-link-dialog",
@@ -25,7 +25,7 @@ import {ToggleSwitch} from '@openng/optimus-ui/toggleswitch';
 })
 export class UpdateShareLinkDialogComponent {
   visible = model<boolean>(false);
-  shareLink = input.required<ShareLinkTagsEntity>();
+  shareLink = input.required<ShareLinkEntity>();
   updateShareLinkEvent = output<boolean>();
   protected formName = signal("");
   protected formLatitude = signal(52.60440283711157);
@@ -45,7 +45,7 @@ export class UpdateShareLinkDialogComponent {
         this.formLatitude.set(this.shareLink().latitude);
         this.formLongitude.set(this.shareLink().longitude);
         this.formZoom.set(this.shareLink().zoom);
-        this.formTags.set(this.shareLink().tags.map(tag => tag.id));
+        this.formTags.set(this.shareLink().tagIds);
         this.formCountClicks.set(this.shareLink().countClicks);
       });
     });

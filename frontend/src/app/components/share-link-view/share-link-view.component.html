@@ -26,9 +26,9 @@
                     text></p-button>
         </div>
         <div class="flex flex-row gap-1 flex-wrap">
-          @for (tag of link.tags; track $index) {
+          @for (tagId of link.tagIds; track $index) {
             <p-button
-              [label]="tag.displayName"
+              [label]="tagService.getTagMapping(tagId).displayName"
               rounded
               severity="primary"
               size="small"
@@ -36,7 +36,7 @@
               variant="outlined"
             >
               <ng-template #icon>
-                <svg [lucideIcon]="tag.icon" size="16"></svg>
+                <svg [lucideIcon]="tagService.getTagMapping(tagId).icon" size="16"></svg>
               </ng-template>
             </p-button>
           }

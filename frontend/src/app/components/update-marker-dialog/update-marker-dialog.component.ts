@@ -10,8 +10,8 @@ import {MultiSelect} from '@openng/optimus-ui/multiselect';
 import {TagService} from '../../services/tag/tag-service';
 import {Textarea} from '@openng/optimus-ui/textarea';
 import {HttpErrorResponse} from '@angular/common/http';
-import {MarkerTagsEntity} from '../../entities/marker/marker-tags.entity';
 import {MarkerUpdateEntity} from '../../entities/marker/marker-update.entity';
+import {MarkerEntity} from '../../entities/marker/marker.entity';
 
 @Component({
   selector: "app-update-marker-dialog",
@@ -24,7 +24,7 @@ import {MarkerUpdateEntity} from '../../entities/marker/marker-update.entity';
 })
 export class UpdateMarkerDialogComponent {
   visible = model<boolean>(false);
-  marker = input.required<MarkerTagsEntity>();
+  marker = input.required<MarkerEntity>();
   updateMarkerEvent = output<boolean>();
   protected tagService = inject(TagService);
   protected formName = signal("");
@@ -41,7 +41,7 @@ export class UpdateMarkerDialogComponent {
         this.formName.set(this.marker().name);
         this.formDescription.set(this.marker().description);
         this.formUrl.set(this.marker().url === undefined ? "" : this.marker().url!);
-        this.formTags.set(this.marker().tags.map(tag => tag.id));
+        this.formTags.set(this.marker().tagIds);
       });
     });
   }
