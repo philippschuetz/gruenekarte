@@ -3,8 +3,6 @@ package com.philippschuetz.gruenekarte.model.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.util.List;
 
@@ -20,7 +18,6 @@ public class Marker {
     private String url;
     private Double latitude;
     private Double longitude;
-    @JdbcTypeCode(SqlTypes.ARRAY)
-    @Column(columnDefinition = "BIGINT ARRAY")
+    @ElementCollection(fetch = FetchType.EAGER)
     private List<Long> tagIds;
 }

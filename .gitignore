@@ -36,3 +36,4 @@ build/
 .envrc
 .direnv
 data/
+gruenekarte-db.mv.db

@@ -12,8 +12,13 @@ CREATE TABLE marker
     url         VARCHAR(255),
     latitude    DOUBLE PRECISION,
     longitude   DOUBLE PRECISION,
-    tag_ids     BIGINT ARRAY,
     CONSTRAINT pk_marker PRIMARY KEY (id)
+);
+
+CREATE TABLE marker_tag_ids
+(
+    marker_id BIGINT NOT NULL,
+    tag_ids   BIGINT
 );
 
 CREATE TABLE revchanges
@@ -37,14 +42,25 @@ CREATE TABLE share_link
     latitude     DOUBLE PRECISION,
     longitude    DOUBLE PRECISION,
     zoom         BIGINT,
-    tag_ids      BIGINT ARRAY,
     count_clicks BOOLEAN,
     clicks_count BIGINT,
     CONSTRAINT pk_sharelink PRIMARY KEY (id)
 );
 
+CREATE TABLE share_link_tag_ids
+(
+    share_link_id BIGINT NOT NULL,
+    tag_ids       BIGINT
+);
+
 ALTER TABLE share_link
     ADD CONSTRAINT uc_sharelink_sharetoken UNIQUE (share_token);
 
+ALTER TABLE marker_tag_ids
+    ADD CONSTRAINT fk_marker_tagids_on_marker FOREIGN KEY (marker_id) REFERENCES marker (id);
+
 ALTER TABLE revchanges
     ADD CONSTRAINT fk_revchanges_on_default_tracking_modified_entities_changelog FOREIGN KEY (rev) REFERENCES revinfo (rev);
+
+ALTER TABLE share_link_tag_ids
+    ADD CONSTRAINT fk_sharelink_tagids_on_share_link FOREIGN KEY (share_link_id) REFERENCES share_link (id);
