@@ -3,6 +3,8 @@ package com.philippschuetz.gruenekarte.model.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.util.List;
 
@@ -19,9 +21,9 @@ public class ShareLink {
     private Double latitude;
     private Double longitude;
     private Long zoom;
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(columnDefinition = "BIGINT ARRAY")
     private List<Long> tagIds;
     private Boolean countClicks;
     private Long clicksCount = 0L;
-
-//    @UniqueConstraint()
 }
