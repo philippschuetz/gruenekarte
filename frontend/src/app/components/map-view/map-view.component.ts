@@ -10,7 +10,6 @@ import {
   ViewChild,
   WritableSignal
 } from "@angular/core";
-import {TableModule} from "@openng/optimus-ui/table";
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import * as L from "leaflet";
 import {Icon, LeafletMap, Marker, TileLayer} from "leaflet";
@@ -36,7 +35,7 @@ import {MarkerEntity} from '../../entities/marker/marker.entity';
 
 @Component({
   selector: "app-map-view",
-  imports: [TableModule, FormsModule, Button, LucideDynamicIcon, InputText, MultiSelect, AddMarkerDialogComponent, Message, RouterLink, UpdateMarkerDialogComponent, Toast, ShareLinkViewComponent],
+  imports: [FormsModule, Button, LucideDynamicIcon, InputText, MultiSelect, AddMarkerDialogComponent, Message, RouterLink, UpdateMarkerDialogComponent, Toast, ShareLinkViewComponent],
   templateUrl: "./map-view.component.html",
   providers: [MessageService],
   standalone: true

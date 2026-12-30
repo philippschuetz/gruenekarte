@@ -42,7 +42,7 @@ public class ShareLinkService {
         return this.shareLinkRepository.existsShareLinkByShareToken(shareToken);
     }
 
-    private void incrementClickCount(Long id) {
+    private void incrementClickCount(Long id) { //TODO increment without fetching the whole entity
         final var shareLink = this.shareLinkRepository.findById(id).orElseThrow(() -> ExceptionUtils.entityNotFound("ShareLink", id));
         if (shareLink.getCountClicks()) {
             shareLink.setClicksCount(shareLink.getClicksCount() + 1);
@@ -91,7 +91,7 @@ public class ShareLinkService {
         var token = "";
         do {
             token = generateShareToken();
-        } while (this.existsShareLinkByShareToken(generateShareToken()));
+        } while (this.existsShareLinkByShareToken(token));
         return token;
     }
 

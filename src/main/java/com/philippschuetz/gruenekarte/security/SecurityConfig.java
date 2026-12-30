@@ -40,7 +40,7 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) {
-        var spaPattern = Pattern.compile("^/(?:[^/]+/)*(?!api(?:/|$))[^./]*$");
+        var spaPattern = Pattern.compile("^/(?:[^/]+/)*(?!api(?:/|$))[^./]*$"); //TODO can this be simplified?
 
         RequestMatcher spaRoutes = request -> {
             String path = request.getRequestURI()

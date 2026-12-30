@@ -19,8 +19,8 @@
            class="md:w-1/2 w-full" pInputText placeholder="Suchtext (z.B. Projekttitel)"
            type="text"/>
     <p-multiselect [(ngModel)]="selectedTagsFilter" [options]="tags()"
-                   class="md:w-1/2 w-full"
-                   optionLabel="displayName"
+                   ariaLabel="tagselection"
+                   class="md:w-1/2 w-full" optionLabel="displayName"
                    placeholder="Kategorien auswählen"></p-multiselect>
   </div>
   <div class="flex md:flex-row flex-col gap-2 md:w-230">
@@ -91,16 +91,22 @@
     </div>
 
   </div>
-  @if (authService.isLoggedIn()) {
-    <app-share-link-view [markers]="markers()" class="md:w-230"/>
+  @defer (when authService.isLoggedIn()) {
+    @if (authService.isLoggedIn()) {
+      <app-share-link-view [markers]="markers()" class="md:w-230"/>
+    }
   }
 </div>
-@if (addMarkerDialogVisible()) {
-  <app-add-marker-dialog (newMarkerEvent)="initMarkers()" [(visible)]="addMarkerDialogVisible"
-                         [latitude]="clickedLatitude()" [longitude]="clickedLongitude()"/>
+
+@defer (when authService.isLoggedIn()) {
+  @if (addMarkerDialogVisible()) {
+    <app-add-marker-dialog (newMarkerEvent)="initMarkers()" [(visible)]="addMarkerDialogVisible"
+                           [latitude]="clickedLatitude()" [longitude]="clickedLongitude()"/>
+  }
+  @if (updateMarkerDialogVisible()) {
+    <app-update-marker-dialog (updateMarkerEvent)="initMarkers()" [(visible)]="updateMarkerDialogVisible"
+                              [marker]="selectedMarker()"/>
+  }
 }
-@if (updateMarkerDialogVisible()) {
-  <app-update-marker-dialog (updateMarkerEvent)="initMarkers()" [(visible)]="updateMarkerDialogVisible"
-                            [marker]="selectedMarker()"/>
-}
+
 <p-toast/>
