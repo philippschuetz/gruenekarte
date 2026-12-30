@@ -21,7 +21,8 @@ public class ShareLink {
     private Double latitude;
     private Double longitude;
     private Long zoom;
-    @JdbcTypeCode(SqlTypes.JSON)
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(columnDefinition = "BIGINT ARRAY")
     private List<Long> tagIds;
     private Boolean countClicks;
     private Long clicksCount = 0L;

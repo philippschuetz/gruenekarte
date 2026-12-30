@@ -12,7 +12,7 @@ CREATE TABLE marker
     url         VARCHAR(255),
     latitude    DOUBLE PRECISION,
     longitude   DOUBLE PRECISION,
-    tag_ids     CLOB,
+    tag_ids     BIGINT ARRAY,
     CONSTRAINT pk_marker PRIMARY KEY (id)
 );
 
@@ -37,7 +37,7 @@ CREATE TABLE share_link
     latitude     DOUBLE PRECISION,
     longitude    DOUBLE PRECISION,
     zoom         BIGINT,
-    tag_ids      CLOB,
+    tag_ids      BIGINT ARRAY,
     count_clicks BOOLEAN,
     clicks_count BIGINT,
     CONSTRAINT pk_sharelink PRIMARY KEY (id)
