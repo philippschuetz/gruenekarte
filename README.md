@@ -2,17 +2,24 @@
 
 Karte mit Grünen Erfolgen, Vorhaben und bestehenden Angeboten.
 
+## Screenshots
+
+<div style="display: flex; gap: 10px;">
+    <img src="images/mapview-desktop.png" height="400"  alt="desktop"/>
+    <img src="images/mapview-mobile.png" height="400"  alt="mobile"/>
+</div>
+
 ## Embed
 
-This application can also be inserted into existing websites as an embed
-if the host is allowed on the server hosting this application.
+This application can also be embedded into existing websites as an iframe.
+The "embedding-host" must be allowed by the server hosting this application.
 
 ```html
 
 <iframe
         height="800"
         id="gruenekarte"
-        src="<deployment-url>/embed?"
+        src="<deployment-url>"
         title="Grüne Karte"
         width="1100">
 </iframe>
@@ -48,11 +55,11 @@ java -jar gruenekarte-0.0.0.jar
 
 ### Frontend
 
-(Run all commands in /frontend)<br>
+(Run following commands in /frontend)<br>
 Install npm dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 Run frontend project
@@ -67,4 +74,4 @@ Build frontend project
 npm run build
 ```
 
-**If hot-reload is not required, the frontend can be accessed at the root url of the backend application**
+**If hot-reload is not required, the frontend can be accessed at the root url of the backend applications jar build.**
